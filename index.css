@@ -472,7 +472,7 @@ section {
     background: rgba(0, 0, 0, 0.8);
 }
 
-/* Animações do modal */
+
 @keyframes fadeIn {
     from { opacity: 0; }
     to { opacity: 1; }
@@ -629,5 +629,238 @@ section {
         font-size: 30px;
         width: 40px;
         height: 40px;
+    }
+}
+
+/* Estilos para Aniversário Mensal - Tema Comemorativo */
+body.month-anniversary {
+    animation: celebratoryPulse 3s ease-in-out infinite;
+}
+
+body.month-anniversary .hero-image {
+    background: linear-gradient(135deg, #ff6b6b 0%, #4ecdc4 50%, #45b7d1 100%);
+    animation: rainbowShift 5s ease-in-out infinite;
+}
+
+body.month-anniversary .timer-item {
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    animation: celebratoryGlow 2s ease-in-out infinite;
+    box-shadow: 0 0 20px rgba(255, 107, 107, 0.5);
+}
+
+body.month-anniversary .section-title {
+    color: #ff6b6b;
+    animation: titlePulse 2s ease-in-out infinite;
+}
+
+body.month-anniversary .section-title::after {
+    background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1);
+    animation: rainbowLine 3s ease-in-out infinite;
+}
+
+body.month-anniversary .moment-card,
+body.month-anniversary .dream-item {
+    animation: cardFloat 3s ease-in-out infinite;
+    box-shadow: 0 15px 35px rgba(255, 107, 107, 0.3);
+}
+
+body.month-anniversary .dream-icon {
+    animation: iconBounce 2s ease-in-out infinite;
+}
+
+/* Estilos para Aniversário Anual - Tema Vermelho com Corações */
+body.year-anniversary {
+    background: linear-gradient(135deg, #ff0000 0%, #cc0000 50%, #990000 100%) !important;
+    animation: redPulse 2s ease-in-out infinite;
+}
+
+body.year-anniversary .hero-image {
+    background: linear-gradient(135deg, #ff0000 0%, #cc0000 50%, #990000 100%) !important;
+    position: relative;
+    overflow: hidden;
+}
+
+body.year-anniversary .hero-overlay {
+    position: relative;
+    z-index: 2;
+}
+
+body.year-anniversary .hero-title {
+    color: #ffffff;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+    animation: titleHeartbeat 1.5s ease-in-out infinite;
+}
+
+body.year-anniversary .timer-item {
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.6);
+    animation: redGlow 2s ease-in-out infinite;
+}
+
+body.year-anniversary .timer-number {
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+body.year-anniversary .timer-label {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+body.year-anniversary section {
+    background: linear-gradient(135deg, #ff0000 0%, #cc0000 50%, #990000 100%) !important;
+    color: white;
+}
+
+body.year-anniversary .section-title {
+    color: #ffffff !important;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5);
+    animation: titleHeartbeat 1.5s ease-in-out infinite;
+}
+
+body.year-anniversary .section-title::after {
+    background: linear-gradient(45deg, #ffffff, #ffcccc);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+body.year-anniversary .timeline-content,
+body.year-anniversary .moment-card,
+body.year-anniversary .dream-item {
+    background: rgba(255, 255, 255, 0.95);
+    border: 2px solid rgba(255, 0, 0, 0.3);
+    box-shadow: 0 10px 30px rgba(255, 0, 0, 0.4);
+}
+
+body.year-anniversary .timeline-content h3,
+body.year-anniversary .moment-caption h3,
+body.year-anniversary .dream-item h3 {
+    color: #cc0000;
+}
+
+body.year-anniversary .my-feelings {
+    background: linear-gradient(135deg, #cc0000 0%, #990000 100%) !important;
+}
+
+body.year-anniversary .declaration-text {
+    color: #ffffff;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+body.year-anniversary .heart-decoration {
+    font-size: 4rem;
+    animation: heartPulse 1s ease-in-out infinite;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.8));
+}
+
+body.year-anniversary .footer {
+    background: #990000;
+}
+
+body.year-anniversary .author-name {
+    color: #ffffff;
+}
+
+/* Animações para Aniversário Mensal */
+@keyframes celebratoryPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.002);
+    }
+}
+
+@keyframes rainbowShift {
+    0%, 100% {
+        background: linear-gradient(135deg, #ff6b6b 0%, #4ecdc4 50%, #45b7d1 100%);
+    }
+    33% {
+        background: linear-gradient(135deg, #4ecdc4 0%, #45b7d1 50%, #ff9ff3 100%);
+    }
+    66% {
+        background: linear-gradient(135deg, #45b7d1 0%, #ff9ff3 50%, #ff6b6b 100%);
+    }
+}
+
+@keyframes celebratoryGlow {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(255, 107, 107, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 30px rgba(78, 205, 196, 0.8);
+    }
+}
+
+@keyframes titlePulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes rainbowLine {
+    0%, 100% {
+        background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+    }
+    50% {
+        background: linear-gradient(45deg, #45b7d1, #ff9ff3);
+    }
+}
+
+@keyframes cardFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes iconBounce {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* Animações para Aniversário Anual */
+@keyframes redPulse {
+    0%, 100% {
+        background: linear-gradient(135deg, #ff0000 0%, #cc0000 50%, #990000 100%);
+    }
+    50% {
+        background: linear-gradient(135deg, #cc0000 0%, #ff0000 50%, #cc0000 100%);
+    }
+}
+
+@keyframes titleHeartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes redGlow {
+    0%, 100% {
+        box-shadow: 0 0 25px rgba(255, 0, 0, 0.6);
+    }
+    50% {
+        box-shadow: 0 0 35px rgba(255, 0, 0, 0.9);
+    }
+}
+
+@keyframes heartPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
     }
 }
