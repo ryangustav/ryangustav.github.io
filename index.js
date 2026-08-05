@@ -1,725 +1,434 @@
+
 const startDate = new Date('2025-10-12T19:35:15');
-const yearsElement = document.getElementById('years');
-const monthsElement = document.getElementById('months');
-const daysElement = document.getElementById('days');
-const hoursElement = document.getElementById('hours');
-const minutesElement = document.getElementById('minutes');
-const secondsElement = document.getElementById('seconds');
 
+const moments = [
+  { emoji: '💕', title: 'Nossa Primeira Foto', description: 'Onde tudo começou, entre risos e conversas sobre código e vida.' }
+];
 
-let lastMonthCount = -1;
-let lastYearCount = -1;
-let isMonthAnniversary = false;
-let isYearAnniversary = false;
-let heartInterval = null;
-
-function calculateTimeElapsed() {
-    const now = new Date();
-    const timeDiff = now - startDate;
-    
-    const years = Math.floor(timeDiff / (365.25 * 24 * 60 * 60 * 1000));
-    
-
-    const totalMonths = Math.floor(timeDiff / (30.44 * 24 * 60 * 60 * 1000));
-    
-
-    const monthsInYear = Math.floor((timeDiff % (365.25 * 24 * 60 * 60 * 1000)) / (30.44 * 24 * 60 * 60 * 1000));
-    const daysInMonth = Math.floor((timeDiff % (30.44 * 24 * 60 * 60 * 1000)) / (24 * 60 * 60 * 1000));
-    const hoursInDay = Math.floor((timeDiff % (24 * 60 * 60 * 1000)) / (60 * 60 * 1000));
-    const minutesInHour = Math.floor((timeDiff % (60 * 60 * 1000)) / (60 * 1000));
-    const secondsInMinute = Math.floor((timeDiff % (60 * 1000)) / 1000);
-    
-    const startDay = startDate.getDate();
-    const currentDay = now.getDate();
-    const startMonth = startDate.getMonth();
-    const currentMonth = now.getMonth();
-    const startYear = startDate.getFullYear();
-    const currentYear = now.getFullYear();
-    
-    const isSameDayMonth = currentDay === startDay && currentMonth === startMonth;
-    const hasOneYear = years >= 1;
-    const isYearAnniversaryDay = isSameDayMonth && hasOneYear;
-    
-    const isMonthAnniversaryDay = currentDay === startDay && !isYearAnniversaryDay && totalMonths > 0;
-    
-
-    if (isYearAnniversaryDay || isMonthAnniversaryDay) {
-        console.log('Aniversário detectado:', {
-            isYearAnniversaryDay,
-            isMonthAnniversaryDay,
-            years,
-            totalMonths,
-            currentDay,
-            startDay,
-            currentMonth,
-            startMonth
-        });
-    }
-    
-    return {
-        years,
-        months: totalMonths,
-        monthsInYear,
-        days: daysInMonth,
-        hours: hoursInDay,
-        minutes: minutesInHour,
-        seconds: secondsInMinute,
-        totalMonths,
-        isMonthAnniversaryDay,
-        isYearAnniversaryDay
-    };
-}
-
-function updateTimer() {
-    const timeElapsed = calculateTimeElapsed();
-    
-    updateElementWithAnimation(yearsElement, timeElapsed.years);
-    updateElementWithAnimation(monthsElement, timeElapsed.monthsInYear);
-    updateElementWithAnimation(daysElement, timeElapsed.days);
-    updateElementWithAnimation(hoursElement, timeElapsed.hours);
-    updateElementWithAnimation(minutesElement, timeElapsed.minutes);
-    updateElementWithAnimation(secondsElement, timeElapsed.seconds);
-    
-    // Verificar aniversários
-    checkAnniversaries(timeElapsed);
-}
-
-function updateElementWithAnimation(element, newValue) {
-    const currentValue = parseInt(element.textContent);
-    
-    if (currentValue !== newValue) {
-        element.style.transform = 'scale(1.2)';
-        element.style.color = '#ff6b6b';
-        element.textContent = newValue;
-        
-        setTimeout(() => {
-            element.style.transform = 'scale(1)';
-            element.style.color = '#fff';
-        }, 300);
-    }
-}
-
-function handleScrollEffects() {
-    const sections = document.querySelectorAll('section');
-    const windowHeight = window.innerHeight;
-    
-    sections.forEach(section => {
-        const sectionTop = section.getBoundingClientRect().top;
-        const sectionVisible = sectionTop < windowHeight * 0.8;
-        
-        if (sectionVisible) {
-            section.style.opacity = '1';
-            section.style.transform = 'translateY(0)';
-        }
-    });
-}
-
-function handleParallax() {
-    const scrolled = window.pageYOffset;
-    const heroSection = document.querySelector('.hero-section');
-    
-    if (heroSection) {
-        const rate = scrolled * -0.5;
-        heroSection.style.transform = `translateY(${rate}px)`;
-    }
-}
-
-function addCardInteractivity() {
-    const cards = document.querySelectorAll('.moment-card, .dream-item');
-    
-    cards.forEach(card => {
-        card.addEventListener('mouseenter', function() {
-            this.style.transform = 'translateY(-10px) scale(1.02)';
-            this.style.boxShadow = '0 25px 50px rgba(0,0,0,0.2)';
-        });
-        
-        card.addEventListener('mouseleave', function() {
-            this.style.transform = 'translateY(0) scale(1)';
-            this.style.boxShadow = '0 15px 35px rgba(0,0,0,0.1)';
-        });
-    });
-}
-
-function animateNumbers() {
-    const timerItems = document.querySelectorAll('.timer-item');
-    
-    timerItems.forEach(item => {
-        item.addEventListener('mouseenter', function() {
-            this.style.transform = 'translateY(-5px) scale(1.05)';
-            this.style.background = 'rgba(255, 255, 255, 0.2)';
-        });
-        
-        item.addEventListener('mouseleave', function() {
-            this.style.transform = 'translateY(0) scale(1)';
-            this.style.background = 'rgba(255, 255, 255, 0.1)';
-        });
-    });
-}
-
-function typeWriterEffect() {
-    const title = document.querySelector('.hero-title');
-    const text = title.textContent;
-    title.textContent = '';
-    
-    let i = 0;
-    const typeInterval = setInterval(() => {
-        if (i < text.length) {
-            title.textContent += text.charAt(i);
-            i++;
-        } else {
-            clearInterval(typeInterval);
-        }
-    }, 100);
-}
-
-function createFloatingParticles() {
-    const heroSection = document.querySelector('.hero-section');
-    const particleCount = 20;
-    
-    for (let i = 0; i < particleCount; i++) {
-        const particle = document.createElement('div');
-        particle.className = 'floating-particle';
-        particle.style.cssText = `
-            position: absolute;
-            width: 4px;
-            height: 4px;
-            background: rgba(255, 255, 255, 0.6);
-            border-radius: 50%;
-            left: ${Math.random() * 100}%;
-            top: ${Math.random() * 100}%;
-            animation: float ${3 + Math.random() * 4}s ease-in-out infinite;
-            animation-delay: ${Math.random() * 2}s;
-        `;
-        heroSection.appendChild(particle);
-    }
-    
-    const style = document.createElement('style');
-    style.textContent = `
-        @keyframes float {
-            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.6; }
-            50% { transform: translateY(-20px) rotate(180deg); opacity: 1; }
-        }
-    `;
-    document.head.appendChild(style);
-}
-
-function addRevealAnimation() {
-    const sections = document.querySelectorAll('section');
-    
-    sections.forEach(section => {
-        section.style.opacity = '0';
-        section.style.transform = 'translateY(50px)';
-        section.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
-    });
-}
-
-document.addEventListener('DOMContentLoaded', function() {
-    // Verificar aniversários imediatamente ao carregar
-    const timeElapsed = calculateTimeElapsed();
-    checkAnniversaries(timeElapsed);
-    
-    updateTimer();
-    setInterval(updateTimer, 1000);
-    
-    window.addEventListener('scroll', function() {
-        handleScrollEffects();
-        handleParallax();
-    });
-    
-    addCardInteractivity();
-    animateNumbers();
-    createFloatingParticles();
-    addRevealAnimation();
-    
-    setTimeout(() => {
-        handleScrollEffects();
-    }, 100);
-});
-
-function addHeartbeatEffect() {
-    const heart = document.querySelector('.heart-decoration');
-    if (heart) {
-        setInterval(() => {
-            heart.style.transform = 'scale(1.2)';
-            setTimeout(() => {
-                heart.style.transform = 'scale(1)';
-            }, 200);
-        }, 2000);
-    }
-}
-
-window.addEventListener('load', function() {
-    addHeartbeatEffect();
-});
-
-function addConfettiEffect() {
-    const today = new Date();
-    const startDateObj = new Date(startDate);
-    
-    if (today.getDate() === startDateObj.getDate() && 
-        today.getMonth() === startDateObj.getMonth()) {
-        
-        for (let i = 0; i < 50; i++) {
-            setTimeout(() => {
-                createConfetti();
-            }, i * 100);
-        }
-    }
-}
-
-function createConfetti() {
-    const confetti = document.createElement('div');
-    confetti.style.cssText = `
-        position: fixed;
-        width: 10px;
-        height: 10px;
-        background: ${['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#feca57'][Math.floor(Math.random() * 5)]};
-        left: ${Math.random() * 100}%;
-        top: -10px;
-        z-index: 1000;
-        animation: confettiFall 3s linear forwards;
-    `;
-    
-    document.body.appendChild(confetti);
-    
-    setTimeout(() => {
-        confetti.remove();
-    }, 3000);
-}
-
-const confettiStyle = document.createElement('style');
-confettiStyle.textContent = `
-    @keyframes confettiFall {
-        to {
-            transform: translateY(100vh) rotate(720deg);
-            opacity: 0;
-        }
-    }
-`;
-document.head.appendChild(confettiStyle);
-
-addConfettiEffect();
-
-// Função para verificar e aplicar efeitos de aniversário
-function checkAnniversaries(timeElapsed) {
-    // Verificar aniversário anual (prioridade) - durante todo o dia
-    if (timeElapsed.isYearAnniversaryDay) {
-        console.log('Aplicando tema de aniversário anual!', timeElapsed.years, 'anos');
-        // Aplicar tema se ainda não foi aplicado ou se mudou o ano
-        if (lastYearCount !== timeElapsed.years || !isYearAnniversary) {
-            if (lastYearCount !== timeElapsed.years) {
-                lastYearCount = timeElapsed.years;
-            }
-            applyYearAnniversaryTheme();
-        }
-        // Garantir que o tema anual está ativo durante todo o dia
-        if (!document.body.classList.contains('year-anniversary')) {
-            console.log('Reaplicando tema anual - classe não encontrada');
-            applyYearAnniversaryTheme();
-        }
-        isYearAnniversary = true;
-        isMonthAnniversary = false; // Aniversário anual tem prioridade
-        return;
-    }
-    
-    // Verificar aniversário mensal (apenas se não for aniversário anual) - durante todo o dia
-    if (timeElapsed.isMonthAnniversaryDay && timeElapsed.totalMonths > 0) {
-        // Aplicar tema se ainda não foi aplicado ou se mudou o mês
-        if (lastMonthCount !== timeElapsed.totalMonths || !isMonthAnniversary) {
-            if (lastMonthCount !== timeElapsed.totalMonths) {
-                lastMonthCount = timeElapsed.totalMonths;
-            }
-            applyMonthAnniversaryTheme(timeElapsed.totalMonths);
-        }
-        // Garantir que o tema mensal está ativo durante todo o dia
-        if (!document.body.classList.contains('month-anniversary')) {
-            applyMonthAnniversaryTheme(timeElapsed.totalMonths);
-        }
-        isMonthAnniversary = true;
-        isYearAnniversary = false;
-        return;
-    }
-    
-    // Se não for nenhum aniversário, remover temas
-    if (isMonthAnniversary || isYearAnniversary) {
-        removeAnniversaryTheme();
-        isMonthAnniversary = false;
-        isYearAnniversary = false;
-    }
-}
-
-// Aplicar tema de aniversário mensal
-function applyMonthAnniversaryTheme(monthCount) {
-    document.body.classList.add('month-anniversary');
-    document.body.classList.remove('year-anniversary');
-    
-    // Adicionar mais partículas flutuantes
-    createCelebratoryParticles();
-    
-    // Adicionar confetes
-    createMonthConfetti();
-    
-    // Adicionar mensagem comemorativa
-    showAnniversaryMessage(`Mais um mês de amor! ${monthCount} meses juntos! 💕`);
-}
-
-// Aplicar tema de aniversário anual
-function applyYearAnniversaryTheme() {
-    console.log('applyYearAnniversaryTheme chamada');
-    
-    // Verificar se o tema já está aplicado para evitar reaplicações desnecessárias
-    const alreadyApplied = document.body.classList.contains('year-anniversary');
-    
-    document.body.classList.add('year-anniversary');
-    document.body.classList.remove('month-anniversary');
-    
-    console.log('Classe year-anniversary adicionada:', document.body.classList.contains('year-anniversary'));
-    
-    // Se já estava aplicado, apenas garantir que os efeitos estão ativos
-    if (!alreadyApplied) {
-        console.log('Aplicando efeitos pela primeira vez');
-        // Criar corações flutuantes (apenas uma vez)
-        createFloatingHearts();
-        
-        // Criar múltiplos corações no background (apenas uma vez)
-        createHeartBackground();
-    }
-    
-    // Adicionar confetes vermelhos periodicamente durante o dia
-    createYearConfetti();
-    
-    // Adicionar/atualizar mensagem especial
-    showAnniversaryMessage('Mais um ano ao seu lado, cada dia eu percebo que estou mais apaixonado ❤️');
-    
-    console.log('Tema anual aplicado completamente');
-}
-
-// Função de teste temporária - remova após testar
-// Para testar, abra o console do navegador e digite: testYearAnniversary()
-window.testYearAnniversary = function() {
-    console.log('Testando tema de aniversário anual...');
-    applyYearAnniversaryTheme();
-    console.log('Teste concluído. Verifique se o site ficou vermelho com corações.');
+const monthMessages = {
+  1:  (totalMonths) => `Um novo ciclo começa! Já são ${totalMonths} meses de pura magia ao seu lado — e a sensação é de que nos pertencemos desde sempre, eu te amo minha princesa!`,
+  2:  (totalMonths) => `${totalMonths} meses juntos e eu continuo com frio na barriga! Cada conversa com você ainda é o grande ápice do meu dia, eu te amo minha pandinha!`,
+  3:  (totalMonths) => `Três vezes viva para nós! Já são ${totalMonths} meses colecionando os meus sorrisos favoritos no mundo: os que você me tira, eu te amo minha pandinha!`,
+  4:  (totalMonths) => `${totalMonths} meses celebrando essa história incrível! Te escolher todos os dias continua sendo a decisão mais fácil, linda e certeira da minha vida eu te amo meu amor!`,
+  5:  (totalMonths) => `${totalMonths} meses transformando o ordinário em festa! Obrigado por deixar a vida tão leve, colorida e extraordinária!`,
+  6:  (totalMonths) => `${totalMonths} meses radiantes! Metade de mais um ano completado, amor transbordando e o dobro de felicidade, saiba que eu te amo cada dia mais minha pandinha!`,
+  7:  (totalMonths) => `${totalMonths} meses! Meu coração ainda dá um salto de alegria e meu rosto abre um sorriso bobo só de pensar em você!`,
+  8:  (totalMonths) => `${totalMonths} meses de uma história que é escrita cada dia. Cada segundo do seu lado só reforça como vale a pena te amar diariamente!`,
+  9:  (totalMonths) => `${totalMonths} meses incrível ao seu lado! Você se tornou a minha paz, a minha melhor companhia e o meu lugar favorito no mundo eu te amo minha princesa!`,
+  10: (totalMonths) => `${totalMonths} meses inesquecíveis e o que sinto por você não para de crescer, se multiplicar e me causar um amor intenso, eu te amo minha pandinha!`,
+  11: (totalMonths) => `${totalMonths} meses de pura cumplicidade! Quase mais uma volta inteira ao sol juntos, e eu não vejo a hora de te abraçar, beijar e te fazer a mulher mais feliz do mundo!`,
 };
 
-// Remover tema de aniversário
-function removeAnniversaryTheme() {
-    document.body.classList.remove('month-anniversary', 'year-anniversary');
-    const message = document.getElementById('anniversary-message');
-    if (message) {
-        message.remove();
-    }
-    
-    // Limpar intervalo de corações
-    if (heartInterval) {
-        clearInterval(heartInterval);
-        heartInterval = null;
-    }
-    
-    // Limpar intervalo de confetes
-    if (confettiInterval) {
-        clearInterval(confettiInterval);
-        confettiInterval = null;
-    }
-    
-    // Remover partículas comemorativas
-    const particles = document.querySelectorAll('.celebratory-particle');
-    particles.forEach(particle => particle.remove());
-    
-    // Remover corações de background
-    const backgroundHearts = document.querySelectorAll('.background-heart');
-    backgroundHearts.forEach(heart => heart.remove());
+const yearLetters = {
+  1: [
+    "Minha querida, um ano se passou. Um ano desde o dia em que decidi que queria ter você por perto em cada amanhecer — e cada um desses dias só fez confirmar que essa foi a escolha mais bonita da minha vida.",
+    "Apesar de algumas brigas e desentendimentos, passamos por tudo isso juntos. Nos entendemos e mudamos um pelo outro. Os altos e baixos só fortaleceram nosso relacionamento, e aprendemos a cada dia mais a nos amar. Jamais a Eduarda e o Ryan de um ano atrás saberiam que hoje estariam noivos.",
+    `<div class="quote-block">"Tenho poucas certezas na vida, mas você é uma delas
+Sei algumas palavras bonitas, tu resume todas elas\n
+Meu coração frio\n
+Você veio, Sol de janeiro\n
+Deixo me conduzir pelo rio\n
+Pois eu sei que você é o roteiro\n
+Tu chegou e me deu a visão, antes tava sem foco\n
+Reparou que agora até saio sorrindo nas fotos\n
+Efeito seu\n
+Um evento raro que apareceu\n
+Não procurava amor, mas aconteceu\n
+Aceito o seu\n
+Me sinto tocando o céu\n<br>- BK</div>`,
+    "Te amo. Este é apenas o primeiro capítulo da nossa história juntos."
+  ],
+  2: [
+    "Dois anos de nós. Se o primeiro ano serviu para nos descobrirmos, o segundo veio para provar a força inabalável do que estamos construindo dia após dia.",
+    "[Escreva aqui sobre o 2º ano: os hábitos que criaram juntos, a rotina que ganhou cor e como o amor se consolida.]",
+    "Te amo ainda mais do que há 730 dias. Que o nosso caminho continue lado a lado."
+  ],
+  3: [
+    "Três anos se passaram e a sensação é de que o tempo voa quando o coração encontra o seu verdadeiro lugar. Estar com você continua sendo o meu momento favorito da vida.",
+    "[Escreva aqui sobre o 3º ano: viagens marcantes, superações juntos ou pequenos detalhes da convivência de vocês.]",
+    "Meu amor por você só cresce, amadurece e se renova. Que venham os próximos anos."
+  ],
+  4: [
+    "Quatro anos. Olho para trás e vejo uma trajetória linda, cheia de risos, cumplicidade e um apoio mútuo que me faz querer ser melhor a cada dia.",
+    "[Escreva aqui sobre o 4º ano: planos que saíram do papel, como vocês se apoiam nos sonhos um do outro.]",
+    "Você é a minha melhor certeza. Te amo com toda a minha alma."
+  ],
+  5: [
+    "Meia década de amor. Cinco anos construindo um lar no coração um do outro, transformando dias comuns em memórias inesquecíveis.",
+    "[Escreva aqui sobre o marco de 5 anos: a profundidade da conexão de vocês e o orgulho de olhar para a história construída até aqui.]",
+    "Cinco anos é só a metade da nossa primeira década. Obrigado por ser minha companheira de vida."
+  ],
+  6: [
+    "Seis anos juntos. Dizem que o tempo desgasta as coisas, mas o nosso amor insiste em provar o contrário: a cada ano ficamos mais fortes, mais unidos e mais apaixonados.",
+    "[Escreva aqui sobre o 6º ano: a maturidade do relacionamento, os olhares que dizem tudo sem precisar de palavras.]",
+    "Te escolher continua sendo a decisão mais fácil da minha vida. Eu te amo."
+  ],
+  7: [
+    "Sete anos de história. Olhar para você hoje é ter a certeza de que a vida me deu o presente de caminhar ao lado da pessoa mais incrível que já conheci.",
+    "[Escreva aqui sobre o 7º ano: momentos de superação, cumplicidade profunda e a beleza de envelhecer um pouco mais juntos.]",
+    "Sete anos de pura paixão e companheirismo. Que o destino continue sendo generoso conosco."
+  ],
+  8: [
+    "Oito anos dividindo a vida com você. Já vivemos tanto, aprendemos tanto e, ainda assim, cada novo dia ao seu lado parece ter o mesmo encanto do começo.",
+    "[Escreva aqui sobre o 8º ano: a rotina abençoada, a certeza da parceria e as memórias acumuladas.]",
+    "Meu coração continua sendo completamente seu. Te amo infinitamente."
+  ],
+  9: [
+    "Nove anos. Estamos a um passo de completar uma década juntos, e a única coisa que sinto ao olhar para nós é um orgulho imenso de tudo o que somos e representamos.",
+    "[Escreva aqui sobre o 9º ano: a ansiedade boa pelo futuro, a solidificação de tudo o que sonharam lá no início.]",
+    "Quase dez anos e a certeza permanece intacta: você é o grande amor da minha vida."
+  ],
+  10: [
+    "Dez anos. Uma década inteira de história, de risos, de desafios superados e de um amor que se tornou a base de tudo o que eu sou. Dez anos que pareceram um sopro de tão bons.",
+    "[Escreva aqui sobre a celebração dos 10 anos: uma reflexão emocionante sobre toda a jornada, desde o primeiro dia até aqui.]",
+    "Obrigado por essa década inesquecível. Que venham os próximos dez, vinte, trinta anos ao seu lado. Te amo para sempre."
+  ]
+};
+
+function buildStars(container, count) {
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < count; i++) {
+    const s = document.createElement('span');
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.animationDelay = (Math.random() * 4) + 's';
+    s.style.animationDuration = (3 + Math.random() * 3) + 's';
+    frag.appendChild(s);
+  }
+  container.appendChild(frag);
 }
 
-// Criar partículas comemorativas para aniversários mensais
-function createCelebratoryParticles() {
-    const heroSection = document.querySelector('.hero-section');
-    const particleCount = 30;
-    
-    for (let i = 0; i < particleCount; i++) {
-        const particle = document.createElement('div');
-        particle.className = 'celebratory-particle';
-        particle.style.cssText = `
-            position: absolute;
-            width: 6px;
-            height: 6px;
-            background: ${['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#feca57', '#ff9ff3'][Math.floor(Math.random() * 6)]};
-            border-radius: 50%;
-            left: ${Math.random() * 100}%;
-            top: ${Math.random() * 100}%;
-            animation: celebratoryFloat ${3 + Math.random() * 4}s ease-in-out infinite;
-            animation-delay: ${Math.random() * 2}s;
-            z-index: 10;
-        `;
-        heroSection.appendChild(particle);
-    }
+buildStars(document.getElementById('heroStars'), 60);
+buildStars(document.getElementById('overlayStars'), 90);
+
+
+const momentsGrid = document.getElementById('momentsGrid');
+
+moments.forEach((m, i) => {
+  const card = document.createElement('div');
+  card.className = 'moment-card';
+  card.style.setProperty('--tilt', (i % 2 === 0 ? '-1.5deg' : '1.2deg'));
+  card.tabIndex = 0;
+  card.innerHTML = `
+    <div class="moment-image">${m.emoji}</div>
+    <div class="moment-caption">
+      <h3>${m.title}</h3>
+      <p>${m.description}</p>
+    </div>`;
+  card.addEventListener('click', () => openModal(m));
+  card.addEventListener('keydown', e => { if (e.key === 'Enter') openModal(m); });
+  momentsGrid.appendChild(card);
+});
+
+
+const modal = document.getElementById('photoModal');
+
+function openModal(m) {
+  document.getElementById('modalEmoji').textContent = m.emoji;
+  document.getElementById('modalTitle').textContent = m.title;
+  document.getElementById('modalDescription').textContent = m.description;
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
 }
 
-// Criar corações flutuantes para aniversário anual
-function createFloatingHearts() {
-    // Limpar intervalo anterior se existir
-    if (heartInterval) {
-        clearInterval(heartInterval);
-        heartInterval = null;
-    }
-    
-    const heartSymbols = ['❤️', '💕', '💖', '💗', '💝', '💘'];
-    const body = document.body;
-    
-    heartInterval = setInterval(() => {
-        if (document.body.classList.contains('year-anniversary')) {
-            const heart = document.createElement('div');
-            heart.className = 'floating-heart';
-            heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
-            const randomOffset = Math.random() > 0.5 ? Math.random() * 100 : -Math.random() * 100;
-            heart.style.cssText = `
-                position: fixed;
-                font-size: ${20 + Math.random() * 20}px;
-                left: ${Math.random() * 100}%;
-                bottom: -50px;
-                z-index: 9999;
-                pointer-events: none;
-                animation: heartFloat ${5 + Math.random() * 5}s ease-out forwards;
-                opacity: 0.8;
-            `;
-            body.appendChild(heart);
-            
-            setTimeout(() => {
-                if (heart.parentNode) {
-                    heart.remove();
-                }
-            }, 10000);
-        } else {
-            // Parar o intervalo se não for mais aniversário anual
-            if (heartInterval) {
-                clearInterval(heartInterval);
-                heartInterval = null;
-            }
-        }
-    }, 800);
+function closeModalFn() {
+  modal.classList.remove('open');
+  document.body.style.overflow = '';
 }
 
-// Criar confetes para aniversário mensal
-function createMonthConfetti() {
-    const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#feca57', '#ff9ff3'];
-    
-    for (let i = 0; i < 100; i++) {
-        setTimeout(() => {
-            if (document.body.classList.contains('month-anniversary')) {
-                const confetti = document.createElement('div');
-                confetti.style.cssText = `
-                    position: fixed;
-                    width: 10px;
-                    height: 10px;
-                    background: ${colors[Math.floor(Math.random() * colors.length)]};
-                    left: ${Math.random() * 100}%;
-                    top: -10px;
-                    z-index: 1000;
-                    animation: confettiFall ${3 + Math.random() * 2}s linear forwards;
-                    border-radius: ${Math.random() > 0.5 ? '50%' : '0'};
-                `;
-                document.body.appendChild(confetti);
-                
-                setTimeout(() => {
-                    confetti.remove();
-                }, 5000);
-            }
-        }, i * 50);
-    }
+document.getElementById('closeModal').addEventListener('click', closeModalFn);
+modal.addEventListener('click', e => { if (e.target === modal) closeModalFn(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeModalFn();
+    closeYearOverlay();
+  }
+});
+
+
+const els = {
+  years: document.getElementById('years'),
+  months: document.getElementById('months'),
+  days: document.getElementById('days'),
+  hours: document.getElementById('hours'),
+  minutes: document.getElementById('minutes'),
+  seconds: document.getElementById('seconds'),
+};
+
+function calendarDiff(start, now) {
+  let years = now.getFullYear() - start.getFullYear();
+  let months = now.getMonth() - start.getMonth();
+  let days = now.getDate() - start.getDate();
+  let hours = now.getHours() - start.getHours();
+  let minutes = now.getMinutes() - start.getMinutes();
+  let seconds = now.getSeconds() - start.getSeconds();
+
+  if (seconds < 0) { seconds += 60; minutes--; }
+  if (minutes < 0) { minutes += 60; hours--; }
+  if (hours < 0) { hours += 24; days--; }
+  if (days < 0) {
+    const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+    days += prevMonth.getDate();
+    months--;
+  }
+  if (months < 0) { months += 12; years--; }
+
+  const totalMonths = years * 12 + months;
+  const monthInCycle = totalMonths % 12; // 1-11 recorrente; 0 quando bate ano exato
+  const isSameDay = now.getDate() === start.getDate();
+  const isYearDay = isSameDay && now.getMonth() === start.getMonth() && years >= 1;
+  const isMonthDay = isSameDay && !isYearDay && totalMonths >= 1;
+
+  return { years, months, days, hours, minutes, seconds, totalMonths, monthInCycle, isYearDay, isMonthDay };
 }
 
-// Variável para intervalo de confetes
-let confettiInterval = null;
 
-// Criar confetes vermelhos para aniversário anual (periodicamente durante o dia)
-function createYearConfetti() {
-    const redColors = ['#ff0000', '#ff3333', '#ff6666', '#ff9999', '#ffcccc', '#ff1744', '#e91e63'];
-    
-    // Criar uma explosão inicial de confetes
-    for (let i = 0; i < 200; i++) {
-        setTimeout(() => {
-            if (document.body.classList.contains('year-anniversary')) {
-                const confetti = document.createElement('div');
-                confetti.style.cssText = `
-                    position: fixed;
-                    width: ${8 + Math.random() * 8}px;
-                    height: ${8 + Math.random() * 8}px;
-                    background: ${redColors[Math.floor(Math.random() * redColors.length)]};
-                    left: ${Math.random() * 100}%;
-                    top: -10px;
-                    z-index: 1000;
-                    animation: confettiFall ${3 + Math.random() * 2}s linear forwards;
-                    border-radius: ${Math.random() > 0.5 ? '50%' : '0'};
-                `;
-                document.body.appendChild(confetti);
-                
-                setTimeout(() => {
-                    if (confetti.parentNode) {
-                        confetti.remove();
-                    }
-                }, 5000);
-            }
-        }, i * 30);
-    }
-    
-    // Criar confetes periodicamente durante o dia (a cada 5 segundos)
-    if (confettiInterval) {
-        clearInterval(confettiInterval);
-    }
-    
-    confettiInterval = setInterval(() => {
-        if (document.body.classList.contains('year-anniversary')) {
-            // Criar alguns confetes a cada intervalo
-            for (let i = 0; i < 10; i++) {
-                setTimeout(() => {
-                    if (document.body.classList.contains('year-anniversary')) {
-                        const confetti = document.createElement('div');
-                        confetti.style.cssText = `
-                            position: fixed;
-                            width: ${8 + Math.random() * 8}px;
-                            height: ${8 + Math.random() * 8}px;
-                            background: ${redColors[Math.floor(Math.random() * redColors.length)]};
-                            left: ${Math.random() * 100}%;
-                            top: -10px;
-                            z-index: 1000;
-                            animation: confettiFall ${3 + Math.random() * 2}s linear forwards;
-                            border-radius: ${Math.random() > 0.5 ? '50%' : '0'};
-                        `;
-                        document.body.appendChild(confetti);
-                        
-                        setTimeout(() => {
-                            if (confetti.parentNode) {
-                                confetti.remove();
-                            }
-                        }, 5000);
-                    }
-                }, i * 50);
-            }
-        } else {
-            // Parar o intervalo se não for mais aniversário anual
-            if (confettiInterval) {
-                clearInterval(confettiInterval);
-                confettiInterval = null;
-            }
-        }
-    }, 5000); // A cada 5 segundos
+const state = {
+  activeTheme: null,
+  monthShownFor: null,
+  yearShownFor: null,
+  shootingStarTimer: null,
+  confettiTimer: null
+};
+
+
+function updateTimer() {
+  const now = new Date();
+  const d = calendarDiff(startDate, now);
+
+  setVal(els.years, d.years);
+  setVal(els.months, d.months);
+  setVal(els.days, d.days);
+  setVal(els.hours, d.hours);
+  setVal(els.minutes, d.minutes);
+  setVal(els.seconds, d.seconds);
+
+  checkAnniversary(d);
 }
 
-// Mostrar mensagem de aniversário
-function showAnniversaryMessage(text) {
-    // Remover mensagem anterior se existir
-    const existingMessage = document.getElementById('anniversary-message');
-    if (existingMessage) {
-        existingMessage.remove();
-    }
-    
-    const message = document.createElement('div');
-    message.id = 'anniversary-message';
-    message.textContent = text;
-    message.style.cssText = `
-        position: fixed;
-        top: 20px;
-        left: 50%;
-        transform: translateX(-50%);
-        background: rgba(255, 255, 255, 0.95);
-        padding: 1rem 2rem;
-        border-radius: 50px;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-        z-index: 10000;
-        font-size: 1.2rem;
-        font-weight: 600;
-        text-align: center;
-        animation: messageSlideIn 0.5s ease-out;
-        max-width: 90%;
-    `;
-    
-    document.body.appendChild(message);
-    
-    // Adicionar animação de pulsação
-    const style = document.createElement('style');
-    style.textContent = `
-        @keyframes messageSlideIn {
-            from {
-                opacity: 0;
-                transform: translateX(-50%) translateY(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(-50%) translateY(0);
-            }
-        }
-    `;
-    if (!document.getElementById('anniversary-animations')) {
-        style.id = 'anniversary-animations';
-        document.head.appendChild(style);
-    }
+function setVal(el, val) {
+  if (parseInt(el.textContent, 10) !== val) el.textContent = val;
 }
 
-// Criar corações no background para aniversário anual
-function createHeartBackground() {
-    const heroImage = document.querySelector('.hero-image');
-    if (!heroImage) return;
-    
-    // Verificar se já existem corações de background para evitar duplicação
-    const existingHearts = heroImage.querySelectorAll('.background-heart');
-    if (existingHearts.length > 0) {
-        return; // Já existem corações, não criar novamente
+
+function checkAnniversary(d) {
+  // Prioridade 1: Aniversário anual
+  if (d.isYearDay) {
+    if (state.activeTheme !== 'year') {
+      activateYearTheme(d.years);
     }
-    
-    // Criar múltiplos corações decorativos
-    for (let i = 0; i < 20; i++) {
-        const heart = document.createElement('div');
-        heart.className = 'background-heart';
-        heart.textContent = '❤️';
-        heart.style.cssText = `
-            position: absolute;
-            font-size: ${30 + Math.random() * 40}px;
-            left: ${Math.random() * 100}%;
-            top: ${Math.random() * 100}%;
-            opacity: ${0.1 + Math.random() * 0.2};
-            z-index: 1;
-            pointer-events: none;
-            animation: backgroundHeartFloat ${10 + Math.random() * 10}s ease-in-out infinite;
-            animation-delay: ${Math.random() * 5}s;
-        `;
-        heroImage.appendChild(heart);
+    return;
+  }
+
+  // Prioridade 2: Mêsversário
+  if (d.isMonthDay) {
+    if (state.activeTheme !== 'month') {
+      activateMonthTheme(d.monthInCycle, d.totalMonths);
     }
+    return;
+  }
+
+  // Dia normal
+  if (state.activeTheme) {
+    deactivateTheme();
+  }
 }
 
-// Adicionar estilos de animação para partículas e corações
-const anniversaryStyles = document.createElement('style');
-anniversaryStyles.textContent = `
-    @keyframes celebratoryFloat {
-        0%, 100% { 
-            transform: translateY(0px) rotate(0deg) scale(1); 
-            opacity: 0.6; 
-        }
-        50% { 
-            transform: translateY(-30px) rotate(180deg) scale(1.2); 
-            opacity: 1; 
-        }
+
+function getYearLetter(years) {
+  return yearLetters[years] || [
+    `Minha querida, mais um ano se passou — já são ${years}. Ainda não escrevi a carta desse ano, mas o que sinto por você só cresce.`
+  ];
+}
+
+function renderYearLetter(years) {
+  const container = document.getElementById('yearLetter');
+  container.innerHTML = getYearLetter(years).map(p => `<p>${p}</p>`).join('') +
+    `<p class="signature">— Ryan</p>`;
+}
+
+function activateYearTheme(years) {
+  state.activeTheme = 'year';
+  document.body.classList.add('year-anniversary');
+  document.body.classList.remove('month-anniversary');
+
+  document.getElementById('yearCount').textContent = years;
+  renderYearLetter(years);
+
+  const overlay = document.getElementById('yearOverlay');
+  overlay.classList.add('open');
+  fireBurst(document.getElementById('burstWrap'), 70);
+
+  dropConfetti(120, ['#e7b65f', '#f3d9a0', '#e2919c', '#ffffff']);
+  startShootingStars();
+  startPeriodicConfetti();
+
+  showYearMessage(`✦ ${years} ${years === 1 ? 'ano' : 'anos'} de constelação — feliz aniversário, meu amor ✦`);
+}
+
+function closeYearOverlay() {
+  document.getElementById('yearOverlay').classList.remove('open');
+}
+
+document.getElementById('closeYearOverlay').addEventListener('click', closeYearOverlay);
+
+
+function activateMonthTheme(monthInCycle, totalMonths) {
+  state.activeTheme = 'month';
+  document.body.classList.add('month-anniversary');
+  document.body.classList.remove('year-anniversary');
+
+  const banner = document.getElementById('monthBanner');
+  const template = monthMessages[monthInCycle];
+  const text = template ? template(totalMonths) : `${totalMonths} meses juntos hoje ✦`;
+  document.getElementById('monthBannerText').textContent = text;
+  banner.classList.add('show');
+
+  dropConfetti(36, ['#e7b65f', '#f3d9a0', '#e2919c']);
+}
+
+
+function deactivateTheme() {
+  document.body.classList.remove('year-anniversary', 'month-anniversary');
+  document.getElementById('monthBanner').classList.remove('show');
+  closeYearOverlay();
+  stopShootingStars();
+  stopPeriodicConfetti();
+
+  const msg = document.getElementById('anniversary-year-message');
+  if (msg) msg.remove();
+
+  state.activeTheme = null;
+}
+
+
+function startShootingStars() {
+  stopShootingStars();
+  state.shootingStarTimer = setInterval(() => {
+    if (!document.body.classList.contains('year-anniversary')) return stopShootingStars();
+
+    const star = document.createElement('div');
+    star.className = 'shooting-star';
+    star.style.left = (20 + Math.random() * 60) + '%';
+    star.style.top = (Math.random() * 40) + '%';
+    star.style.animation = 'shootAcross 1.4s ease-out forwards';
+    document.body.appendChild(star);
+    setTimeout(() => star.remove(), 1500);
+  }, 2600);
+}
+
+function stopShootingStars() {
+  if (state.shootingStarTimer) {
+    clearInterval(state.shootingStarTimer);
+    state.shootingStarTimer = null;
+  }
+}
+
+
+function startPeriodicConfetti() {
+  stopPeriodicConfetti();
+  state.confettiTimer = setInterval(() => {
+    if (!document.body.classList.contains('year-anniversary')) return stopPeriodicConfetti();
+    dropConfetti(18, ['#e7b65f', '#f3d9a0', '#e2919c']);
+  }, 7000);
+}
+
+function stopPeriodicConfetti() {
+  if (state.confettiTimer) {
+    clearInterval(state.confettiTimer);
+    state.confettiTimer = null;
+  }
+}
+
+
+function fireBurst(container, count) {
+  for (let i = 0; i < count; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'burst-dot';
+    const angle = Math.random() * Math.PI * 2;
+    const dist = 120 + Math.random() * 260;
+    const size = 3 + Math.random() * 5;
+    dot.style.width = size + 'px';
+    dot.style.height = size + 'px';
+    dot.style.background = ['#e7b65f', '#f3d9a0', '#e2919c', '#ffffff'][Math.floor(Math.random() * 4)];
+    dot.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+    dot.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+    dot.style.animationDelay = (Math.random() * 0.15) + 's';
+    container.appendChild(dot);
+    setTimeout(() => dot.remove(), 2000);
+  }
+}
+
+function dropConfetti(count, colors) {
+  for (let i = 0; i < count; i++) {
+    setTimeout(() => {
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+      const size = 6 + Math.random() * 6;
+      piece.style.left = Math.random() * 100 + '%';
+      piece.style.width = size + 'px';
+      piece.style.height = size + 'px';
+      piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+      piece.style.borderRadius = Math.random() > .5 ? '50%' : '2px';
+      piece.style.animationDuration = (2.6 + Math.random() * 1.6) + 's';
+      document.body.appendChild(piece);
+      setTimeout(() => piece.remove(), 4500);
+    }, i * 35);
+  }
+}
+
+
+function showYearMessage(text) {
+  const old = document.getElementById('anniversary-year-message');
+  if (old) old.remove();
+
+  const msg = document.createElement('div');
+  msg.id = 'anniversary-year-message';
+  msg.textContent = text;
+  document.body.appendChild(msg);
+}
+
+
+const revealTargets = document.querySelectorAll('section');
+
+revealTargets.forEach(s => {
+  s.style.opacity = 0;
+  s.style.transform = 'translateY(24px)';
+  s.style.transition = 'opacity .7s ease, transform .7s ease';
+});
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = 1;
+      entry.target.style.transform = 'translateY(0)';
+      io.unobserve(entry.target);
     }
-    
-    @keyframes heartFloat {
-        0% {
-            transform: translateY(0) translateX(0) rotate(0deg);
-            opacity: 0.8;
-        }
-        100% {
-            transform: translateY(-100vh) translateX(${Math.random() > 0.5 ? Math.random() * 100 : -Math.random() * 100}px) rotate(360deg);
-            opacity: 0;
-        }
-    }
-    
-    @keyframes backgroundHeartFloat {
-        0%, 100% {
-            transform: translate(0, 0) rotate(0deg) scale(1);
-            opacity: 0.1;
-        }
-        50% {
-            transform: translate(${Math.random() * 50 - 25}px, ${Math.random() * 50 - 25}px) rotate(180deg) scale(1.2);
-            opacity: 0.3;
-        }
-    }
-`;
-document.head.appendChild(anniversaryStyles);
+  });
+}, { threshold: 0.15 });
+
+revealTargets.forEach(s => io.observe(s));
+
+// =============================================
+// FUNÇÕES DE TESTE (console do navegador)
+// =============================================
+window.testYearAnniversary = function (year = 1) {
+  console.log(`Testando tema de aniversário anual (${year} ano(s))...`);
+  activateYearTheme(year);
+};
+
+window.testMonthAnniversary = function (month = 3, total = 3) {
+  console.log(`Testando mêsversário (ciclo ${month}, total ${total})...`);
+  activateMonthTheme(month, total);
+};
+
+window.testRemoveTheme = function () {
+  deactivateTheme();
+  console.log('Tema removido.');
+};
+
+// =============================================
+// INICIALIZAÇÃO
+// =============================================
+updateTimer();
+setInterval(updateTimer, 1000);

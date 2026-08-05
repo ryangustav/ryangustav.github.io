@@ -1,245 +1,181 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nosso Amor em Código</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="index.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nossa Constelação</title>
+  <meta name="description" content="Nossa história de amor, contada estrela por estrela.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
 </head>
 <body>
-    
-    <header class="hero-section">
-        <div class="hero-image">
-            <div class="hero-overlay">
-                <div class="couple-photo">
-                    <img src="assets/couple-photo.jpg" alt="Nossa foto" class="circular-photo">
-                </div>
-                <h1 class="hero-title">Nosso Amor</h1>
-                <div class="love-timer">
-                    <div class="timer-item">
-                        <span id="years" class="timer-number">0</span>
-                        <span class="timer-label">anos</span>
-                    </div>
-                    <div class="timer-item">
-                        <span id="months" class="timer-number">0</span>
-                        <span class="timer-label">meses</span>
-                    </div>
-                    <div class="timer-item">
-                        <span id="days" class="timer-number">0</span>
-                        <span class="timer-label">dias</span>
-                    </div>
-                    <div class="timer-item">
-                        <span id="hours" class="timer-number">0</span>
-                        <span class="timer-label">horas</span>
-                    </div>
-                    <div class="timer-item">
-                        <span id="minutes" class="timer-number">0</span>
-                        <span class="timer-label">min</span>
-                    </div>
-                    <div class="timer-item">
-                        <span id="seconds" class="timer-number">0</span>
-                        <span class="timer-label">seg</span>
-                    </div>
-                </div>
-                <p class="hero-subtitle">juntos em cada momento</p>
-            </div>
-        </div>
-    </header>
 
+  <!-- Banner de mêsversário (fixo no topo) -->
+  <div class="month-banner" id="monthBanner">
+    <span class="spark">✦</span>
+    <span id="monthBannerText"></span>
+  </div>
 
-    <section class="our-story">
-        <div class="container">
-            <h2 class="section-title">Nossa História</h2>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-date">Hoje</div>
-                    <div class="timeline-content">
-                        <h3>Construindo Nossa História</h3>
-                        <p>Cada dia é uma nova página, cada momento uma nova memória, e nosso amor é a história que nunca termina.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-    <section class="favorite-moments">
-        <div class="container">
-            <h2 class="section-title">Momentos Favoritos</h2>
-            <div class="moments-grid">
-                <div class="moment-card">
-                    <div class="moment-image">
-                        <div class="placeholder-image">💕</div>
-                    </div>
-                    <div class="moment-caption">
-                        <h3>Nossa Primeira Foto</h3>
-                        <p>Onde tudo começou, entre risos e conversas sobre código e vida.</p>
-                    </div>
-                </div>
-                <!--
-                <div class="moment-card">
-                    <div class="moment-image">
-                        <div class="placeholder-image">🌅</div>
-                    </div>
-                    <div class="moment-caption">
-                        <h3>Primeiro Amanhecer Juntos</h3>
-                        <p>Quando percebemos que queríamos passar todas as manhãs ao lado um do outro.</p>
-                    </div>
-                </div>
-                <div class="moment-card">
-                    <div class="moment-image">
-                        <div class="placeholder-image">💻</div>
-                    </div>
-                    <div class="moment-caption">
-                        <h3>Trabalhando Juntos</h3>
-                        <p>Nossas sessões de trabalho em equipe são as mais produtivas e divertidas.</p>
-                    </div>
-                </div>
-            -->
-            </div>
-        </div>
-    </section>
-
-    <section class="my-feelings">
-        <div class="container">
-            <div class="feelings-content">
-                <h2 class="section-title">O Que Eu Sinto</h2>
-                <div class="declaration">
-                    <p class="declaration-text">
-                       Dia <strong>14/09/2025</strong>, foi o dia em que, nos meus pensamentos, percebi que realmente tinha me apaixonado por você.
-                       Eu me perdi nos seus olhos, encontrei no seu sorriso o meu refúgio e, no seu abraço, o meu lar.
-                       <br>
-                       Dia <strong>12/10/2025</strong>, tomei a decisão mais certa: te pedir em namoro.
-                       Foi ali que entendi que você era única e que eu te queria mais do que tudo.
-                       Cada segundo ao seu lado me faz ter mais certeza de que é com você que quero construir o futuro.
- <br><br>
-                       <strong>Como disse Fernando Pessoa:</strong>
-                       <br>
-                       “Amo como ama o amor. Não conheço nenhuma outra razão para amar senão amar. Que queres que te diga, além de que te amo, se o que quero dizer-te é que te amo?”
-                        <br><br>
-                        E, se o amor fosse código, eu diria:
-                        você é minha constante, meu valor imutável,
-                        a exceção mais linda que eu jamais quis tratar.
-                        Te amo com a lógica do coração — com paixão, dedicação
-                        e a certeza de que sempre haverá algo novo pra compilar juntos.
-                    </p>
-                    <div class="heart-decoration">💖</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="future-dreams">
-        <div class="container">
-            <h2 class="section-title">Para o Futuro</h2>
-            <div class="dreams-grid">
-                <div class="dream-item">
-                    <div class="dream-icon">🏠</div>
-                    <h3>Nosso Lar</h3>
-                    <p>Um lugar onde cada canto será preenchido com amor e cada momento será uma memória de felicidade.</p>
-                </div>
-                <div class="dream-item">
-                    <div class="dream-icon">✈️</div>
-                    <h3>Nossas Aventuras</h3>
-                    <p>Explorar o mundo com curiosidade e entusiasmo, descobrindo novos lugares juntos.</p>
-                </div>
-                <div class="dream-item">
-                    <div class="dream-icon">💻</div>
-                    <h3>Nossos Projetos</h3>
-                    <p>Construir juntos uma vida cheia de sonhos realizados e momentos especiais.</p>
-                </div>
-                <div class="dream-item">
-                    <div class="dream-icon">❤️</div>
-                    <h3>Nosso Amor</h3>
-                    <p>Uma história que nunca falha, um sentimento que sempre retorna felicidade.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-    <footer class="footer">
-        <div class="container">
-            <p>Feito com amor por <span class="author-name">Ryan</span> ❤️</p>
-        </div>
-    </footer>
-
-    <div id="photoModal" class="modal">
-        <div class="modal-content">
-            <span class="close">&times;</span>
-            <img id="modalImage" src="" alt="Foto do momento">
-            <div class="modal-caption">
-                <h3 id="modalTitle"></h3>
-                <p id="modalDescription"></p>
-            </div>
-        </div>
+  <!-- Overlay de aniversário anual -->
+  <div id="yearOverlay" class="year-overlay" role="dialog" aria-modal="true" aria-label="Celebração de um ano">
+    <div class="stars" id="overlayStars"></div>
+    <div class="burst-wrap" id="burstWrap"></div>
+    <div class="year-overlay-content">
+      <p class="year-overlay-eyebrow">um ano inteiro de nós</p>
+      <h2 class="year-overlay-title">Nossa constelação completa <span class="num" id="yearCount">1</span> ano</h2>
+      <div class="year-letter" id="yearLetter"></div>
+      <button class="year-overlay-close" id="closeYearOverlay">entrar na nossa história ✦</button>
     </div>
+  </div>
 
-    <script src="index.js"></script>
-    
-    <script>
-        function initializePhotoModal() {
-            const modal = document.getElementById('photoModal');
-            const modalImage = document.getElementById('modalImage');
-            const modalTitle = document.getElementById('modalTitle');
-            const modalDescription = document.getElementById('modalDescription');
-            const closeBtn = document.querySelector('.close');
-            
-            const momentsData = {
-                'Nossa Primeira Foto': {
-                    image: 'assets/first-photo.jpg',
-                    title: 'Nossa Primeira Foto',
-                    description: 'Onde tudo começou, entre risos e conversas sobre código e vida.'
-                },
-            };
-            
-            function openModal(momentTitle) {
-                const momentData = momentsData[momentTitle];
-                if (momentData) {
-                    modalImage.src = momentData.image;
-                    modalTitle.textContent = momentData.title;
-                    modalDescription.textContent = momentData.description;
-                    modal.style.display = 'block';
-                    document.body.style.overflow = 'hidden'; 
-                }
-            }
-            
-            function closeModal() {
-                modal.style.display = 'none';
-                document.body.style.overflow = 'auto'; 
-            }
+  <!-- Hero -->
+  <header class="hero">
+    <div class="stars" id="heroStars"></div>
+    <div class="hero-inner">
+      <div class="eyebrow">desde 12 de outubro de 2025</div>
+      <div class="photo-ring">💛</div>
+      <h1 class="hero-title">Nossa <em>Constelação</em></h1>
+      <p class="hero-sub">cada momento, um ponto de luz que não se apaga</p>
+      <div class="love-timer">
+        <div class="timer-item">
+          <span id="years" class="timer-number">0</span>
+          <span class="timer-label">anos</span>
+        </div>
+        <div class="timer-item">
+          <span id="months" class="timer-number">0</span>
+          <span class="timer-label">meses</span>
+        </div>
+        <div class="timer-item">
+          <span id="days" class="timer-number">0</span>
+          <span class="timer-label">dias</span>
+        </div>
+        <div class="timer-item">
+          <span id="hours" class="timer-number">0</span>
+          <span class="timer-label">horas</span>
+        </div>
+        <div class="timer-item">
+          <span id="minutes" class="timer-number">0</span>
+          <span class="timer-label">min</span>
+        </div>
+        <div class="timer-item">
+          <span id="seconds" class="timer-number">0</span>
+          <span class="timer-label">seg</span>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint"></div>
+  </header>
 
-            const momentCards = document.querySelectorAll('.moment-card');
-            momentCards.forEach(card => {
-                card.style.cursor = 'pointer';
-                card.addEventListener('click', function() {
-                    const title = this.querySelector('h3').textContent;
-                    openModal(title);
-                });
-            });
-            
-            closeBtn.addEventListener('click', closeModal);
-            
-            modal.addEventListener('click', function(event) {
-                if (event.target === modal) {
-                    closeModal();
-                }
-            });
-            
-            document.addEventListener('keydown', function(event) {
-                if (event.key === 'Escape' && modal.style.display === 'block') {
-                    closeModal();
-                }
-            });
-        }
-        
-      
-        document.addEventListener('DOMContentLoaded', function() {
-            initializePhotoModal();
-        });
-    </script>
+  <!-- Nossa História -->
+  <section class="our-story">
+    <div class="container">
+      <p class="section-eyebrow">o mapa</p>
+      <h2 class="section-title">Nossa História</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">14 · 09 · 2025</div>
+          <div class="timeline-content">
+            <h3>A percepção</h3>
+            <p>O dia em que, nos meus pensamentos, entendi que já tinha me apaixonado por você.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">12 · 10 · 2025</div>
+          <div class="timeline-content">
+            <h3>O pedido</h3>
+            <p>A decisão mais certa que já tomei: te chamar pra namorar.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">hoje</div>
+          <div class="timeline-content">
+            <h3>Construindo nossa história</h3>
+            <p>Cada dia é uma nova página, cada momento uma nova estrela nesse mapa.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Momentos Favoritos -->
+  <section class="favorite-moments">
+    <div class="container">
+      <p class="section-eyebrow">o álbum</p>
+      <h2 class="section-title">Momentos Favoritos</h2>
+      <div class="moments-grid" id="momentsGrid"></div>
+    </div>
+  </section>
+
+  <!-- O Que Eu Sinto -->
+  <section class="my-feelings">
+    <div class="container">
+      <p class="section-eyebrow">a declaração</p>
+      <h2 class="section-title">O Que Eu Sinto</h2>
+      <div class="declaration">
+        <p class="declaration-text">
+          Eu me perdi nos seus olhos, encontrei no seu sorriso o meu refúgio e, no seu abraço, o meu lar.
+          Cada segundo ao seu lado me faz ter mais certeza de que é com você que quero construir o futuro.
+        </p>
+        <div class="quote-block">
+          "Amo como ama o amor. Não conheço nenhuma outra razão para amar senão amar."<br>
+          — Fernando Pessoa
+        </div>
+        <p class="declaration-text">
+          E, se o amor fosse código, eu diria: você é minha constante, meu valor imutável
+          — a exceção mais linda que eu jamais quis tratar.
+        </p>
+        <div class="heart-decoration">✦</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Para o Futuro -->
+  <section class="future-dreams">
+    <div class="container">
+      <p class="section-eyebrow">o horizonte</p>
+      <h2 class="section-title">Para o Futuro</h2>
+      <div class="dreams-grid">
+        <div class="dream-item">
+          <span class="dream-icon">🏠</span>
+          <h3>Nosso Lar</h3>
+          <p>Um lugar onde cada canto será preenchido com amor.</p>
+        </div>
+        <div class="dream-item">
+          <span class="dream-icon">✈️</span>
+          <h3>Nossas Aventuras</h3>
+          <p>Explorar o mundo com curiosidade, descobrindo lugares juntos.</p>
+        </div>
+        <div class="dream-item">
+          <span class="dream-icon">💻</span>
+          <h3>Nossos Projetos</h3>
+          <p>Construir uma vida cheia de sonhos realizados.</p>
+        </div>
+        <div class="dream-item">
+          <span class="dream-icon">✦</span>
+          <h3>Nosso Amor</h3>
+          <p>Uma história que nunca falha, sempre em expansão.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">Feito com amor por <span class="author">Ryan</span> ✦</div>
+  </footer>
+
+  <!-- Modal de fotos -->
+  <div id="photoModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-emoji" id="modalEmoji">💕</div>
+      <h3 id="modalTitle"></h3>
+      <p id="modalDescription"></p>
+      <button class="close" id="closeModal">fechar</button>
+    </div>
+  </div>
+
+  <script src="index.js"></script>
 </body>
 </html>
