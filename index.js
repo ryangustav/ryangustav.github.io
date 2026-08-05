@@ -2,7 +2,7 @@
 const startDate = new Date('2025-10-12T19:35:15');
 
 const moments = [
-  { emoji: '💕', title: 'Nossa Primeira Foto', description: 'Onde tudo começou, entre risos e conversas sobre código e vida.' }
+  { emoji: '💕', image: 'assets/first-photo.jpg', title: 'Nossa Primeira Foto', description: 'Onde tudo começou, entre risos e conversas sobre código e vida.' }
 ];
 
 const monthMessages = {
@@ -110,7 +110,7 @@ moments.forEach((m, i) => {
   card.style.setProperty('--tilt', (i % 2 === 0 ? '-1.5deg' : '1.2deg'));
   card.tabIndex = 0;
   card.innerHTML = `
-    <div class="moment-image">${m.emoji}</div>
+    <div class="moment-image">${m.image ? `<img src="${m.image}" alt="${m.title}">` : m.emoji}</div>
     <div class="moment-caption">
       <h3>${m.title}</h3>
       <p>${m.description}</p>
@@ -124,7 +124,20 @@ moments.forEach((m, i) => {
 const modal = document.getElementById('photoModal');
 
 function openModal(m) {
-  document.getElementById('modalEmoji').textContent = m.emoji;
+  const emojiEl = document.getElementById('modalEmoji');
+  const imgEl = document.getElementById('modalImage');
+
+  if (m.image) {
+    emojiEl.style.display = 'none';
+    imgEl.src = m.image;
+    imgEl.alt = m.title;
+    imgEl.style.display = 'block';
+  } else {
+    imgEl.style.display = 'none';
+    emojiEl.style.display = 'block';
+    emojiEl.textContent = m.emoji;
+  }
+
   document.getElementById('modalTitle').textContent = m.title;
   document.getElementById('modalDescription').textContent = m.description;
   modal.classList.add('open');
