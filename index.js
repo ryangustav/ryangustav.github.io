@@ -1,5 +1,5 @@
 
-const startDate = new Date('2025-10-12T19:35:15');
+const startDate = new Date('2025-10-17T12:27:15');
 
 const moments = [
   { emoji: '💕', image: 'assets/first-photo.jpg', title: 'Nossa Primeira Foto', description: 'Onde tudo começou, entre risos e conversas sobre código e vida.' }
