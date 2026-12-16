@@ -777,3 +777,302 @@ body.year-anniversary .timer-item {
     padding: .6rem 1.1rem;
   }
 }
+/* =============================================
+   A CARTA — abertura, seção e carrossel
+   ============================================= */
+.letter-link {
+  display: inline-block;
+  margin-top: 2.5rem;
+  color: var(--gold-soft);
+  border: 1px solid var(--line);
+  border-radius: 40px;
+  padding: .7rem 1.6rem;
+  font-size: .8rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.letter-link:hover {
+  background: rgba(231, 182, 95, .1);
+  transform: translateY(-2px);
+}
+
+.letter-section {
+  background: radial-gradient(ellipse at 50% 0%, #1b2450 0%, var(--ink-1) 70%);
+}
+
+/* ---------- Abertura em tela cheia ---------- */
+.letter-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 5500;
+  display: none;
+  justify-content: center;
+  background: radial-gradient(ellipse at 50% 30%, #33255e 0%, #0a0e24 78%);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4.5rem 1.25rem 3rem;
+}
+
+.letter-overlay.open {
+  display: flex;
+}
+
+.letter-overlay .stars {
+  position: fixed;
+}
+
+.letter-overlay .burst-wrap {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.letter-overlay-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 560px;
+  height: max-content;
+  text-align: center;
+  animation: overlayIn 1s ease-out;
+}
+
+.letter-overlay .year-overlay-title em {
+  font-family: 'Dancing Script', cursive;
+  font-style: normal;
+  color: var(--rose);
+}
+
+.letter-overlay-x {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 6;
+  background: rgba(10, 14, 36, .7);
+  border: 1px solid var(--line);
+  color: var(--gold-soft);
+  border-radius: 30px;
+  padding: .45rem 1rem;
+  font-size: .75rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.letter-overlay-x:hover {
+  background: rgba(231, 182, 95, .14);
+}
+
+.letter-overlay .year-overlay-close {
+  margin-top: 1rem;
+}
+
+/* ---------- Texto da carta ---------- */
+.letter-text {
+  text-align: left;
+  max-width: 560px;
+  margin: 3rem auto 2rem;
+}
+
+.letter-text p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.22rem;
+  line-height: 1.8;
+  color: var(--text-warm);
+  margin-bottom: 1.2rem;
+}
+
+.letter-text .letter-greeting {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.8rem;
+  color: var(--gold-soft);
+}
+
+.letter-text .signature {
+  text-align: right;
+  font-style: italic;
+  color: var(--gold-soft);
+  margin-top: 2rem;
+}
+
+/* ---------- Carrossel ---------- */
+.carousel {
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.carousel-viewport {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--ink-2);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .5);
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform .6s cubic-bezier(.4, 0, .2, 1);
+}
+
+.slide {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+.slide-frame {
+  position: relative;
+  aspect-ratio: 9 / 14;
+  max-height: 62vh;
+  width: 100%;
+  overflow: hidden;
+  background: #070a1a;
+}
+
+.slide-bg {
+  position: absolute;
+  inset: -20px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(22px) brightness(.45);
+}
+
+.slide-media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+video.slide-media {
+  object-fit: cover;
+}
+
+.slide-caption {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.12rem;
+  color: var(--gold-soft);
+  padding: 1rem 1.25rem 1.2rem;
+  min-height: 4.6rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.carousel-arrow {
+  position: absolute;
+  top: calc(50% - 2.3rem);
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: rgba(10, 14, 36, .82);
+  color: var(--gold-soft);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 3px;
+  transition: background .2s ease;
+}
+
+.carousel-arrow:hover {
+  background: rgba(231, 182, 95, .2);
+}
+
+.carousel-arrow.prev { left: .6rem; }
+.carousel-arrow.next { right: .6rem; }
+
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .9rem;
+  margin-top: 1rem;
+}
+
+.carousel-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .15rem;
+}
+
+/* área de toque grande, bolinha pequena */
+.carousel-dot {
+  width: 22px;
+  height: 22px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  position: relative;
+}
+
+.carousel-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--muted);
+  opacity: .5;
+  transition: all .25s ease;
+}
+
+.carousel-dot[aria-current="true"]::after {
+  background: var(--gold);
+  opacity: 1;
+  width: 10px;
+  height: 10px;
+  box-shadow: 0 0 10px rgba(231, 182, 95, .7);
+}
+
+.carousel-play {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--gold-soft);
+  font-size: .7rem;
+  cursor: pointer;
+}
+
+.carousel-play:hover {
+  background: rgba(231, 182, 95, .12);
+}
+
+.carousel-count {
+  flex: none;
+  font-size: .72rem;
+  letter-spacing: .12em;
+  color: var(--muted);
+  min-width: 3.2rem;
+}
+
+.carousel button:focus-visible,
+.letter-overlay button:focus-visible,
+.letter-link:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-track { transition: none; }
+}
+
+@media (max-width: 600px) {
+  .letter-text p { font-size: 1.12rem; }
+  .carousel-arrow { width: 36px; height: 36px; font-size: 1.4rem; }
+  .letter-overlay { padding-top: 4rem; }
+}

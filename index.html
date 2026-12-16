@@ -30,6 +30,20 @@
     </div>
   </div>
 
+  <!-- Abertura da carta (aparece até 12/01/2027) -->
+  <div id="letterOverlay" class="letter-overlay" role="dialog" aria-modal="true" aria-labelledby="letterOverlayTitle">
+    <div class="stars" id="letterStars"></div>
+    <div class="burst-wrap" id="letterBurst"></div>
+    <button class="letter-overlay-x" id="closeLetterOverlay" type="button" aria-label="Fechar a carta">fechar ✕</button>
+    <div class="letter-overlay-content">
+      <p class="year-overlay-eyebrow" id="letterOverlayEyebrow">para você, de novo</p>
+      <h2 class="year-overlay-title" id="letterOverlayTitle">Uma carta pra <em>você</em></h2>
+      <div id="overlayCarousel"></div>
+      <div class="letter-text" id="letterOverlayText"></div>
+      <button class="year-overlay-close" id="enterFromLetter" type="button">entrar na nossa constelação ✦</button>
+    </div>
+  </div>
+
   <!-- Hero -->
   <header class="hero">
     <div class="stars" id="heroStars"></div>
@@ -64,9 +78,20 @@
           <span class="timer-label">seg</span>
         </div>
       </div>
+      <a class="letter-link" href="#carta">ler a carta e ver nossos momentos ✦</a>
     </div>
     <div class="scroll-hint"></div>
   </header>
+
+  <!-- A Carta (sempre disponível) -->
+  <section class="letter-section" id="carta" aria-labelledby="cartaTitle">
+    <div class="container">
+      <p class="section-eyebrow">a carta</p>
+      <h2 class="section-title" id="cartaTitle">Pra você, de novo</h2>
+      <div id="momentsCarousel"></div>
+      <div class="letter-text" id="letterText"></div>
+    </div>
+  </section>
 
   <!-- Nossa História -->
   <section class="our-story">
@@ -178,5 +203,6 @@
   </div>
 
   <script src="index.js"></script>
+  <script src="carta.js"></script>
 </body>
 </html>
