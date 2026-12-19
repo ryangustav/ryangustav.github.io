@@ -67,6 +67,18 @@ const letterParagraphs = [
   `Eu te amo, minha pandinha. Não daquele jeito distraído de antes, mas do jeito que presta atenção.`,
 ];
 
+// Bilhete: aparece no topo da abertura e fica para sempre na seção #bilhete
+const noteDate = '18 · 12 · 2026';
+const noteParagraphs = [
+  `Oi, minha pandinha,`,
+  `Passei aqui só pra deixar um beijo escondido no meio das estrelas. Achou? Então já é seu.`,
+  `Eu tava pensando em você. Grande novidade, né? Eu olho pro vento e lembro de você. Paro pra pensar em nada e lembro de você também.`,
+  `Lembro de todas as suas risadas, de todos os nossos momentos, de cada abraço, de cada vez que ficamos juntos. E do seu biquinho também, claro.`,
+  `Então vai preparando esse abraço, porque eu vou chegar cobrando. Com juros. E os juros são em beijo.`,
+  `Quando bater saudade, cansaço ou só vontade de sorrir, volta aqui. Esse cantinho é seu, e o dono dele também.`,
+  `Bom trabalho minha princesinha, eu estarei aqui sempre por você.`,
+];
+
 // ---------- Montagem ----------
 
 function escapeAttr(s) {
@@ -77,6 +89,17 @@ function renderLetter(container) {
   container.innerHTML =
     letterParagraphs.map((p, i) => `<p${i === 0 ? ' class="letter-greeting"' : ''}>${p}</p>`).join('') +
     `<p class="signature">Com todo o meu amor, e agora com toda a minha atenção,<br>Ryan</p>`;
+}
+
+function renderNote(container) {
+  const last = noteParagraphs.length - 1;
+  container.innerHTML =
+    `<p class="note-date">${noteDate}</p>` +
+    noteParagraphs.map((p, i) => {
+      const cls = i === 0 ? ' class="letter-greeting"' : i === last ? ' class="note-closing"' : '';
+      return `<p${cls}>${p}</p>`;
+    }).join('') +
+    `<p class="signature">Eu te amo,<br>Ryan</p>`;
 }
 
 class MomentsCarousel {
@@ -264,7 +287,8 @@ function openLetterOverlay() {
   const eyebrow = reunionText();
   document.getElementById('letterOverlayEyebrow').textContent = eyebrow;
 
-  // Seção permanente
+  // Seções permanentes
+  renderNote(document.getElementById('noteText'));
   renderLetter(document.getElementById('letterText'));
   new MomentsCarousel(document.getElementById('momentsCarousel'), letterSlides, { label: 'Nossos momentos' });
 
@@ -272,6 +296,7 @@ function openLetterOverlay() {
   const overlay = document.getElementById('letterOverlay');
   if (new Date() < LETTER_OVERLAY_UNTIL) {
     if (typeof buildStars === 'function') buildStars(document.getElementById('letterStars'), 80);
+    renderNote(document.getElementById('overlayNote'));
     renderLetter(document.getElementById('letterOverlayText'));
     new MomentsCarousel(document.getElementById('overlayCarousel'), letterSlides, { label: 'Nossos momentos' });
     document.getElementById('closeLetterOverlay').addEventListener('click', closeLetterOverlay);

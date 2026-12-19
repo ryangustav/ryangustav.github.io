@@ -37,7 +37,9 @@
     <button class="letter-overlay-x" id="closeLetterOverlay" type="button" aria-label="Fechar a carta">fechar ✕</button>
     <div class="letter-overlay-content">
       <p class="year-overlay-eyebrow" id="letterOverlayEyebrow">para você, de novo</p>
-      <h2 class="year-overlay-title" id="letterOverlayTitle">Uma carta pra <em>você</em></h2>
+      <h2 class="year-overlay-title" id="letterOverlayTitle">Um bilhete pra <em>você</em></h2>
+      <div class="letter-text note-card" id="overlayNote"></div>
+      <h2 class="year-overlay-title">E a sua <em>carta</em></h2>
       <div id="overlayCarousel"></div>
       <div class="letter-text" id="letterOverlayText"></div>
       <button class="year-overlay-close" id="enterFromLetter" type="button">entrar na nossa constelação ✦</button>
@@ -78,10 +80,20 @@
           <span class="timer-label">seg</span>
         </div>
       </div>
-      <a class="letter-link" href="#carta">ler a carta e ver nossos momentos ✦</a>
+      <a class="letter-link" href="#bilhete">tem um bilhete pra você ✦</a>
+      <a class="letter-link" href="#carta">a carta e nossos momentos ✦</a>
     </div>
     <div class="scroll-hint"></div>
   </header>
+
+  <!-- O Bilhete (sempre disponível) -->
+  <section class="letter-section" id="bilhete" aria-labelledby="bilheteTitle">
+    <div class="container">
+      <p class="section-eyebrow">o bilhete</p>
+      <h2 class="section-title" id="bilheteTitle">Pra você achar quando quiser</h2>
+      <div class="letter-text note-card" id="noteText"></div>
+    </div>
+  </section>
 
   <!-- A Carta (sempre disponível) -->
   <section class="letter-section" id="carta" aria-labelledby="cartaTitle">

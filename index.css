@@ -782,7 +782,7 @@ body.year-anniversary .timer-item {
    ============================================= */
 .letter-link {
   display: inline-block;
-  margin-top: 2.5rem;
+  margin: 2.5rem .4rem 0;
   color: var(--gold-soft);
   border: 1px solid var(--line);
   border-radius: 40px;
@@ -896,6 +896,31 @@ body.year-anniversary .timer-item {
   font-style: italic;
   color: var(--gold-soft);
   margin-top: 2rem;
+}
+
+/* ---------- Bilhete ---------- */
+.note-card {
+  background: rgba(231, 182, 95, .06);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 2rem 1.75rem 1rem;
+}
+
+.letter-text .note-date {
+  font-family: 'Poppins', sans-serif;
+  font-size: .75rem;
+  letter-spacing: .2em;
+  color: var(--muted);
+  margin-bottom: .75rem;
+}
+
+.letter-text .note-closing {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.7rem;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--rose);
+  margin: 1.5rem 0;
 }
 
 /* ---------- Carrossel ---------- */
@@ -1073,6 +1098,8 @@ video.slide-media {
 
 @media (max-width: 600px) {
   .letter-text p { font-size: 1.12rem; }
+  .letter-link + .letter-link { margin-top: 1rem; }
+  .hero .scroll-hint { display: none; }
   .carousel-arrow { width: 36px; height: 36px; font-size: 1.4rem; }
   .letter-overlay { padding-top: 4rem; }
 }
